@@ -1,30 +1,35 @@
 {
-  "name": "eidetic",
-  "version": "0.1.0",
+  "name": "promptforge",
+  "version": "0.1.0-beta.1",
   "private": true,
-  "description": "Photographic memory for every AI you use.",
-  "type": "module",
+  "description": "PromptForge BETA — living on-screen prompt engineering assistant",
+  "main": "out/electron/main.js",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "concurrently -k -n VITE,ELECTRON -c cyan,yellow \"vite\" \"npm run dev:electron\"",
+    "dev:electron": "tsc -p tsconfig.electron.json && wait-on tcp:5173 && electron . --dev",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "electron .",
     "preview": "vite preview"
   },
   "dependencies": {
-    "dexie": "^4.0.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.0.3"
   },
   "devDependencies": {
-    "@crxjs/vite-plugin": "^2.0.0-beta.28",
-    "@types/chrome": "^0.0.287",
+    "@types/node": "^25.9.1",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "concurrently": "^10.0.3",
+    "electron": "^42.3.3",
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3",
-    "vite": "^5.4.14"
+    "vite": "^5.4.14",
+    "wait-on": "^9.0.10"
   }
 }
